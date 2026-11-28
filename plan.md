@@ -2,42 +2,39 @@
 
 ## Product and implementation
 
-The analytics workflow remains notebook-first: `The_Hidden_Internet_Connectivity_Gap_Analysis.ipynb` is the reproducible source for inspecting, cleaning, profiling, exporting the cleaned CSV, creating date snapshots, producing EDA outputs, and building the connectivity SQLite database. It preserves valid source values and leaves the ten unmeasured latency values missing rather than imputing them.
+The project has one user-facing application: a dashboard-first website that opens directly to connectivity analytics. There is no login, registration, password recovery, authentication store, or role-based login workspace. The original Python Jupyter notebook remains the complete source for dataset inspection, cleaning/preprocessing, EDA, date snapshots, reproducible artifacts, and connectivity SQLite integration.
 
-The original interactive HTML/CSS/JavaScript dashboard and its local Flask/Vercel delivery remain available from the prior project. The new authentication and role-gated workspace is a separate Python Jupyter notebook using `ipywidgets`, Plotly, Python password/session logic, and SQLite; no standalone HTML, CSS, JavaScript, or Power BI is introduced for the login system. Successful notebook login opens its analytics dashboard, organized as separate tabs/pages, and reads the existing notebook-cleaned dataset rather than implementing a second cleaning pipeline.
+`public/index.html` is the website entry point. `public/styles.css` and `public/app.js` implement the responsive civic-analytics interface, sidebar sections, animated metric cards, interactive charts, district map, filters, file import, and exports. Local Flask (`app.py`) serves those same website assets and adds a SQLite-backed upload API. Vercel serves the static `public/` application; its browser-side upload/history is per browser and is not centrally shared.
 
-The auth store is a separate local SQLite file (`database/authentication.sqlite3`) ignored by Git. Passwords use per-user salted PBKDF2-HMAC-SHA256 hashes, role values are enumerated, self-registration only grants General Viewer, and Administrator provisioning/reset-token issuance is explicit. Reset tokens are single-use, hashed at rest, and short-lived; an Administrator must deliver a token through an independently verified channel because no email sender is configured. Sessions live in kernel memory and expire after inactivity and a maximum lifetime. The notebook is a private, single-kernel workflow, not a production identity service: anyone with kernel/source access can bypass UI permissions. It does not protect the pre-existing static/Vercel dashboard; public multi-user login would require a server-side identity layer and isolated sessions.
-
-For local use, Flask serves the original dashboard and exposes SQLite-backed data/upload/export routes. For Vercel, the original static dashboard is deployed from `public/`; browser uploads/history remain local to each browser. The notebook authentication DB, code, and user details are not included in the static Vercel deployment.
+Analytics read the supplied cleaned data and preserve source limitations. No population-wide estimates, geographic coordinates, missing latency values, or unobserved technology-generation records are invented. The map uses a separately sourced legacy boundary layer and flags unmatched district geometry.
 
 ## Project structure
 
-- `The_Hidden_Internet_Connectivity_Gap_Analysis.ipynb`: complete cleaning, data QA, EDA, snapshots, reports, charts, map preparation, and connectivity SQLite creation.
-- `The_Hidden_Internet_Login_and_Role_Based_Dashboard.ipynb`: Python-only widget login/registration/recovery and separate role-authorized analytics pages.
+- `The_Hidden_Internet_Connectivity_Gap_Analysis.ipynb`: complete Python cleaning, data QA, EDA, historical snapshots, chart/report output, map preparation, and connectivity SQLite creation.
 - `dataset/`: supplied workbook, faithful original CSV export, and notebook-generated cleaned CSV.
-- `historical_data/`: actual observation-date snapshots generated from the supplied dataset.
-- `outputs/charts/`, `outputs/maps/`, `outputs/reports/`: reproducible analysis artifacts and boundary data; user-specific notebook exports are Git-ignored.
-- `database/`: generated connectivity SQLite database, optional authentication database (local, ignored), and SQL DDL for the connectivity schema.
-- `app.py`: local Flask dashboard and transactional SQLite API; data cleaning remains in the analysis notebook.
-- `public/`: Vercel-deployable static dashboard, CSS/JavaScript, and browser-ready data assets from the original project.
-- `requirements.txt`, `vercel.json`, and `README.md`: install/run/deploy instructions.
+- `historical_data/`: observed-date snapshots and manifest generated from the supplied records.
+- `outputs/charts/`, `outputs/maps/`, `outputs/reports/`: reproducible artifacts and map provenance.
+- `database/`: generated connectivity SQLite database plus SQLite/MySQL schema scripts.
+- `app.py`: local Flask dashboard server and transactional data API; data cleaning remains in the notebook.
+- `public/`: the single user-facing dashboard website, browser-ready dataset and district geometry, and Vercel static deployment assets.
+- `tests/`, `requirements.txt`, `vercel.json`, and `README.md`: application checks, Python dependencies, deployment configuration, and setup guidance.
 
 ## Design
 
-- **Design movement:** editorial civic-tech dashboard, using the supplied reference as a structural and color guide.
-- **Core principles:** evidence-first metrics; compact but readable panels; page-specific navigation; role-based visibility; missing coverage is named instead of hidden.
-- **Color philosophy:** white and soft-gray notebook surfaces for clarity, orange for emphasis, red for gaps/alerts, green for availability, and sky blue for network performance.
-- **Layout paradigm:** a compact login/setup panel followed by separate notebook tab pages with a shared filter row. Only pages granted to the current role are created.
-- **Signature elements:** colored interactive Plotly charts, sample counts beside measures, and an explicit “observed records only” interpretation note.
-- **Interaction philosophy:** ipywidgets callbacks handle login, registration, filters, page navigation, user-role management, and logout; Python checks permissions again when a protected page/action runs.
-- **Animation:** use native notebook interaction and chart transitions only; no custom JavaScript or standalone frontend assets.
-- **Typography:** Jupyter's readable system typography and clear headings; metric tables use explicit units.
-- **Brand essence:** a transparent field-data view of the connectivity gap across Telangana; precise, useful, candid.
-- **Brand voice:** “Every number traces back to an observation.” “No 5G records in this dataset—nothing is inferred.”
-- **Wordmark & logo:** compact text-first notebook title; reuse the project's Telangana signal-orange `#F28C28` accent in charts and action buttons.
+- **Design movement:** editorial civic-tech dashboard, guided by the supplied connectivity-dashboard reference.
+- **Core principles:** evidence-first metrics; compact, readable visualizations; navigation that clearly separates dashboard sections; transparent disclosure of missing coverage.
+- **Color philosophy:** white and soft-gray surfaces keep the data legible; orange highlights key actions, red indicates reported access gaps, green signals availability, and sky blue marks performance data.
+- **Layout paradigm:** a persistent desktop sidebar with a spacious, scrollable analytics workspace; the same dashboard reorganizes to a compact mobile navigation and stacked cards.
+- **Signature elements:** the multicolor signal mark, accent-rail KPI cards, and an interactive district map paired with clickable rankings.
+- **Interaction philosophy:** filters update all charts, map shading, and rankings; clicking a map feature or district ranking narrows the active view; imports and exports report their results clearly.
+- **Animation:** restrained card entrance and hover transitions, a subtle data-connected pulse, and smooth chart refreshes; honor reduced-motion preferences.
+- **Typography:** DM Sans for interface text and DM Mono for dates, labels, and quantitative details.
+- **Brand essence:** a transparent view of observed digital connectivity gaps across Telangana; precise, useful, candid.
+- **Brand voice:** “Every number traces back to an observation.” “No 2G or 5G records in this dataset—nothing is inferred.”
+- **Wordmark & logo:** a compact text wordmark paired with a four-color signal mark; reuse the orange `#F28C28` accent.
 
 ## Material constraints
 
-The source contains 120 observations from 2026-10-02 through 2026-10-14 across ten named districts and three area types. It has no 2G or 5G observations, no coordinates, and ten missing latency values. The boundary source is a legacy layer without a Sangareddy match. Metrics are descriptive of the records, not statewide estimates; repeated household estimates are not summed.
+The supplied source contains 120 observations from 2026-10-02 through 2026-10-14 across ten named districts and three area types. It contains no 2G or 5G observations, no coordinates, and ten missing latency values. The sourced district-boundary layer is a legacy vintage without a Sangareddy match. Metrics describe the supplied records, not statewide prevalence; repeated household estimates are not summed.
 
-Notebook auth is local/private. The reset flow has no SMTP/email integration; one-time tokens must be communicated separately. SQLite file permissions do not encrypt database contents. The static/Vercel dashboard remains unauthenticated; do not represent this notebook login as a production security boundary for that site.
+The Vercel site is static; browser-side imports and history do not create shared persistence. Durable, cross-user uploads require an explicitly connected managed backend. The local Flask deployment uses SQLite for accepted canonical rows. No login or account-management functionality is included.
