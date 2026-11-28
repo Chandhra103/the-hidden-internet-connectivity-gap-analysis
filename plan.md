@@ -2,38 +2,42 @@
 
 ## Product and implementation
 
-Build a notebook-first data project around the supplied `Hidden_Internet_Data` Excel sheet. The notebook is the single reproducible source for loading, cleaning, profiling, exporting the cleaned CSV, making date snapshots, generating analytical outputs, and creating the SQLite database. It preserves source values where valid, parses observation dates, standardizes categorical whitespace/case, checks duplicate IDs and numeric ranges, and leaves the ten unmeasured latency values missing with a documented reason instead of imputing them.
+The analytics workflow remains notebook-first: `The_Hidden_Internet_Connectivity_Gap_Analysis.ipynb` is the reproducible source for inspecting, cleaning, profiling, exporting the cleaned CSV, creating date snapshots, producing EDA outputs, and building the connectivity SQLite database. It preserves valid source values and leaves the ten unmeasured latency values missing rather than imputing them.
 
-The dashboard is a responsive static web app (HTML/CSS/JavaScript) that reads the notebook-generated cleaned CSV and district GeoJSON. Chart.js drives interactive charts, Leaflet renders district boundaries, and SheetJS handles CSV/Excel uploads. Filters are applied to the uploaded/loaded records in the browser. An upload can append or replace the current working view; browser-local storage retains uploaded history and snapshots on that browser. CSV and printable HTML/PDF reports are generated from the filtered data.
+The original interactive HTML/CSS/JavaScript dashboard and its local Flask/Vercel delivery remain available from the prior project. The new authentication and role-gated workspace is a separate Python Jupyter notebook using `ipywidgets`, Plotly, Python password/session logic, and SQLite; no standalone HTML, CSS, JavaScript, or Power BI is introduced for the login system. Successful notebook login opens its analytics dashboard, organized as separate tabs/pages, and reads the existing notebook-cleaned dataset rather than implementing a second cleaning pipeline.
 
-For local use, a small Flask server serves the dashboard and exposes SQLite-backed data/upload/export routes. Uploads to this local server are stored transactionally in `database/connectivity_history.db`; the server validates the canonical dataset schema and does not contain a second data-cleaning pipeline. For Vercel, deploy the static dashboard from `public/`; no Python server or durable Vercel filesystem is required. The deployed static dashboard still supports browser-side upload, filters, visualizations, history in that browser, and exports. Durable, shared user uploads require a separately provisioned persistent database/storage service; the included SQLite database is the local project database.
+The auth store is a separate local SQLite file (`database/authentication.sqlite3`) ignored by Git. Passwords use per-user salted PBKDF2-HMAC-SHA256 hashes, role values are enumerated, self-registration only grants General Viewer, and Administrator provisioning/reset-token issuance is explicit. Reset tokens are single-use, hashed at rest, and short-lived; an Administrator must deliver a token through an independently verified channel because no email sender is configured. Sessions live in kernel memory and expire after inactivity and a maximum lifetime. The notebook is a private, single-kernel workflow, not a production identity service: anyone with kernel/source access can bypass UI permissions. It does not protect the pre-existing static/Vercel dashboard; public multi-user login would require a server-side identity layer and isolated sessions.
+
+For local use, Flask serves the original dashboard and exposes SQLite-backed data/upload/export routes. For Vercel, the original static dashboard is deployed from `public/`; browser uploads/history remain local to each browser. The notebook authentication DB, code, and user details are not included in the static Vercel deployment.
 
 ## Project structure
 
-- `The_Hidden_Internet_Connectivity_Gap_Analysis.ipynb`: complete cleaning, data QA, EDA, snapshots, reports, charts, map preparation, and SQLite creation.
-- `dataset/`: supplied workbook, faithful original CSV export, notebook-generated cleaned CSV.
+- `The_Hidden_Internet_Connectivity_Gap_Analysis.ipynb`: complete cleaning, data QA, EDA, snapshots, reports, charts, map preparation, and connectivity SQLite creation.
+- `The_Hidden_Internet_Login_and_Role_Based_Dashboard.ipynb`: Python-only widget login/registration/recovery and separate role-authorized analytics pages.
+- `dataset/`: supplied workbook, faithful original CSV export, and notebook-generated cleaned CSV.
 - `historical_data/`: actual observation-date snapshots generated from the supplied dataset.
-- `outputs/charts/`, `outputs/maps/`, `outputs/reports/`: reproducible analysis artifacts and boundary data.
-- `database/`: generated SQLite database and SQL DDL for SQLite/MySQL.
-- `app.py`: local Flask dashboard and transactional SQLite API; data cleaning remains in the notebook.
-- `public/`: Vercel-deployable static dashboard, CSS/JavaScript, and browser-ready data assets.
+- `outputs/charts/`, `outputs/maps/`, `outputs/reports/`: reproducible analysis artifacts and boundary data; user-specific notebook exports are Git-ignored.
+- `database/`: generated connectivity SQLite database, optional authentication database (local, ignored), and SQL DDL for the connectivity schema.
+- `app.py`: local Flask dashboard and transactional SQLite API; data cleaning remains in the analysis notebook.
+- `public/`: Vercel-deployable static dashboard, CSS/JavaScript, and browser-ready data assets from the original project.
 - `requirements.txt`, `vercel.json`, and `README.md`: install/run/deploy instructions.
 
 ## Design
 
-- **Design movement:** editorial civic-tech dashboard, using the supplied RTR reference as a structural and color reference.
-- **Core principles:** evidence-first metrics; compact but readable cards; filters remain visible; missing coverage is named instead of hidden.
-- **Color philosophy:** white and soft-gray surfaces for clarity, orange for emphasis, red for gaps/alerts, green for availability, and sky blue for network performance.
-- **Layout paradigm:** fixed collapsible side rail at desktop, single-column mobile flow, generous KPI strip, then a wide map and paired analysis cards.
-- **Signature elements:** thin colored KPI rails, an animated Telangana choropleth, and restrained rounded analytic cards.
-- **Interaction philosophy:** immediate filter response; tooltips show sample counts; unsupported technologies display “No records”; uploads require clear append/replace behavior.
-- **Animation:** short fade/slide-in on initial load, count-up KPIs, chart transitions, and reduced-motion support; no continuous movement.
-- **Typography:** Inter/system sans for UI, monospaced numerals for metric readouts, clear small-caps labels.
+- **Design movement:** editorial civic-tech dashboard, using the supplied reference as a structural and color guide.
+- **Core principles:** evidence-first metrics; compact but readable panels; page-specific navigation; role-based visibility; missing coverage is named instead of hidden.
+- **Color philosophy:** white and soft-gray notebook surfaces for clarity, orange for emphasis, red for gaps/alerts, green for availability, and sky blue for network performance.
+- **Layout paradigm:** a compact login/setup panel followed by separate notebook tab pages with a shared filter row. Only pages granted to the current role are created.
+- **Signature elements:** colored interactive Plotly charts, sample counts beside measures, and an explicit “observed records only” interpretation note.
+- **Interaction philosophy:** ipywidgets callbacks handle login, registration, filters, page navigation, user-role management, and logout; Python checks permissions again when a protected page/action runs.
+- **Animation:** use native notebook interaction and chart transitions only; no custom JavaScript or standalone frontend assets.
+- **Typography:** Jupyter's readable system typography and clear headings; metric tables use explicit units.
 - **Brand essence:** a transparent field-data view of the connectivity gap across Telangana; precise, useful, candid.
 - **Brand voice:** “Every number traces back to an observation.” “No 5G records in this dataset—nothing is inferred.”
-- **Wordmark & logo:** compact signal bars nested into a Telangana-outline motif, drawn with inline SVG.
-- **Signature brand color:** Telangana signal orange `#F28C28`.
+- **Wordmark & logo:** compact text-first notebook title; reuse the project's Telangana signal-orange `#F28C28` accent in charts and action buttons.
 
 ## Material constraints
 
-The source contains 120 observations from 2026-10-02 through 2026-10-14 across ten named districts and three area types. It has no 5G or 2G observations, no coordinates, and ten missing latency values. The boundary source is a legacy 10-district layer that predates current district splits; the ten observations district labels do not all match its features (Sangareddy is not represented). The map must identify the source vintage and unmapped district rather than fabricate geometry. Summary metrics are descriptive of these records only, not a population-representative statewide estimate. No population denominator or formal definition for a composite “gap index” is supplied, so the app exposes observed availability, issue rate, quality, and household estimate fields without inventing an index.
+The source contains 120 observations from 2026-10-02 through 2026-10-14 across ten named districts and three area types. It has no 2G or 5G observations, no coordinates, and ten missing latency values. The boundary source is a legacy layer without a Sangareddy match. Metrics are descriptive of the records, not statewide estimates; repeated household estimates are not summed.
+
+Notebook auth is local/private. The reset flow has no SMTP/email integration; one-time tokens must be communicated separately. SQLite file permissions do not encrypt database contents. The static/Vercel dashboard remains unauthenticated; do not represent this notebook login as a production security boundary for that site.

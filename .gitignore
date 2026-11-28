@@ -5,3 +5,7 @@ __pycache__/
 .DS_Store
 .env
 *.log
+
+database/authentication.sqlite3
+database/authentication.sqlite3-*
+outputs/reports/role_exports/
