@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#f7f8fa" />
+  <meta name="description" content="Evidence-led analysis of observed digital connectivity across rural, semi-urban, and urban Telangana." />
+  <title>The Hidden Internet | Telangana Connectivity</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script>
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#overview" aria-label="The Hidden Internet dashboard home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><b></b></span>
+        <span class="brand-name">hidden<span>internet</span><small>TELANGANA / FIELD DATA</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Dashboard sections">
+        <a class="nav-link active" href="#overview"><span class="nav-icon">◫</span>Overview</a>
+        <a class="nav-link" href="#geography"><span class="nav-icon">⌖</span>District map</a>
+        <a class="nav-link" href="#connectivity"><span class="nav-icon">⌁</span>Connectivity</a>
+        <a class="nav-link" href="#performance"><span class="nav-icon">◷</span>Performance</a>
+        <a class="nav-link" href="#regional"><span class="nav-icon">▥</span>Regional gaps</a>
+        <a class="nav-link" href="#history"><span class="nav-icon">◴</span>History</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="source-status"><span class="pulse-dot"></span><div><b>DATA CONNECTED</b><small id="sourceLabel">Original dataset</small></div></div>
+        <div class="sidebar-note">Observations are descriptive, not a population-representative census.</div>
+        <div class="side-footer">FIELD STUDY · TELANGANA<br/><span>BUILD 01 / DATASET OCT 2026</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button>
+        <div class="breadcrumbs">TELANGANA <span>/</span> CONNECTIVITY INTELLIGENCE</div>
+        <div class="top-actions"><span class="live-pill"><i></i> LIVE DATA VIEW</span><button class="icon-button" id="resetFilters" title="Reset all filters" aria-label="Reset filters">↺</button></div>
+      </header>
+
+      <section id="overview" class="page-section intro-section">
+        <div class="intro-copy"><div class="eyebrow"><span class="eyebrow-line"></span>THE HIDDEN INTERNET · FIELD OBSERVATIONS</div><h1>Where connection<br/><em>falls short.</em></h1><p>A district-level view of digital access, signal quality and network performance across Telangana.</p></div>
+        <div class="dataset-stamp"><span>OBSERVATION WINDOW</span><strong id="dateWindow">Loading…</strong><small><b id="recordCountTop">—</b> observed records · <b id="districtCountTop">—</b> districts</small></div>
+      </section>
+
+      <section class="filter-panel" aria-label="Dashboard filters">
+        <div class="filter-heading"><div><span class="tiny-label">EXPLORE THE DATA</span><b>Adjust your view</b></div><button id="clearFilters" class="text-button">Clear filters</button></div>
+        <label class="filter-control"><span>District</span><select id="districtFilter"><option value="">All districts</option></select></label>
+        <label class="filter-control"><span>Area type</span><select id="areaFilter"><option value="">All area types</option></select></label>
+        <label class="filter-control"><span>Technology</span><select id="technologyFilter"><option value="">All technologies</option><option>2G</option><option>3G</option><option>4G</option><option>5G</option><option>No Signal</option></select></label>
+        <label class="filter-control"><span>Provider</span><select id="providerFilter"><option value="">All providers</option></select></label>
+        <label class="filter-control date-control"><span>From</span><input id="dateFrom" type="date" /></label>
+        <label class="filter-control date-control"><span>To</span><input id="dateTo" type="date" /></label>
+      </section>
+
+      <section class="kpi-grid" id="kpiGrid" aria-label="Summary indicators">
+        <article class="kpi-card kpi-orange reveal"><div class="kpi-top"><span>OBSERVATIONS</span><span class="kpi-symbol">▤</span></div><div class="kpi-value mono" id="kpiRecords">—</div><div class="kpi-foot"><span class="kpi-dot orange"></span><span id="kpiRecordsNote">Records in current selection</span></div></article>
+        <article class="kpi-card kpi-green reveal"><div class="kpi-top"><span>NETWORK AVAILABLE</span><span class="kpi-symbol">⌁</span></div><div class="kpi-value mono" id="kpiAvailability">—</div><div class="kpi-foot"><span class="kpi-dot green"></span><span id="kpiAvailabilityNote">Yes / all selected records</span></div></article>
+        <article class="kpi-card kpi-blue reveal"><div class="kpi-top"><span>MEAN DOWNLOAD</span><span class="kpi-symbol">↓</span></div><div class="kpi-value mono" id="kpiDownload">—</div><div class="kpi-foot"><span class="kpi-dot blue"></span><span>Mbps · zeros retained</span></div></article>
+        <article class="kpi-card kpi-red reveal"><div class="kpi-top"><span>ACCESS ISSUE REPORTED</span><span class="kpi-symbol">⌁</span></div><div class="kpi-value mono" id="kpiIssue">—</div><div class="kpi-foot"><span class="kpi-dot red"></span><span id="kpiIssueNote">Digital_Access_Issue = Yes</span></div></article>
+      </section>
+      <div class="notice-strip"><span class="notice-icon">i</span><span><b>Data coverage note</b> &nbsp; No 2G or 5G records are present. Missing latency is not imputed. Metrics describe this dataset only.</span><span class="notice-tag" id="missingLatencyTag">— latency unavailable</span></div>
+
+      <section id="geography" class="page-section map-card card reveal">
+        <div class="card-heading"><div><div class="eyebrow-small">GEOGRAPHIC DISTRIBUTION</div><h2>Connectivity across districts</h2><p>Area shading reflects observed access-issue rate in the filtered records.</p></div><span class="card-aside" id="mapCoverageLabel">DISTRICT BOUNDARIES</span></div>
+        <div class="map-wrap"><div id="districtMap" role="img" aria-label="Interactive Telangana district map"></div><div class="map-legend"><span>Observed access issue rate</span><div class="legend-scale"><i></i><i></i><i></i><i></i></div><div class="legend-labels"><small>Lower</small><small>Higher</small></div><small class="legend-missing"><i></i>No matched district polygon</small></div></div>
+        <div class="map-foot"><span>BOUNDARY SOURCE: TELANGANA GOVERNMENT TANK INFORMATION SYSTEM · LEGACY DISTRICT LAYER</span><button class="text-button" id="fitMap">Reset map view ↗</button></div>
+      </section>
+
+      <section id="connectivity" class="page-section section-grid">
+        <article class="card chart-card reveal"><div class="card-heading"><div><div class="eyebrow-small">ACCESS BY SETTLEMENT</div><h2>Rural to urban</h2><p>Availability and observed digital-access issues.</p></div><span class="card-aside">AREA TYPE</span></div><div class="chart-box"><canvas id="areaChart" aria-label="Rural to urban comparison"></canvas></div><div class="chart-foot" id="areaFoot">Rates are record-level proportions.</div></article>
+        <article class="card chart-card reveal"><div class="card-heading"><div><div class="eyebrow-small">NETWORK GENERATION</div><h2>Technology in the field</h2><p>Distribution of reported network types.</p></div><span class="card-aside">2G · 3G · 4G · 5G</span></div><div class="chart-box"><canvas id="techChart" aria-label="Network technology distribution"></canvas></div><div class="unavailable-row"><span class="unavailable-chip">2G <b id="no2g">No records</b></span><span class="unavailable-chip">5G <b id="no5g">No records</b></span></div></article>
+      </section>
+
+      <section id="performance" class="page-section section-grid">
+        <article class="card chart-card reveal"><div class="card-heading"><div><div class="eyebrow-small">NETWORK EXPERIENCE</div><h2>Speed & response</h2><p>Mean Mbps and latency by area type.</p></div><span class="card-aside">LATENCY AVAILABLE: <b id="latencyCoverage">—</b></span></div><div class="chart-box tall"><canvas id="performanceChart" aria-label="Download and upload speed comparison"></canvas></div><div class="metric-inline"><span><i class="swatch blue"></i>Download · Mbps</span><span><i class="swatch orange"></i>Upload · Mbps</span><span><i class="swatch green"></i>Latency · ms</span></div></article>
+        <article class="card chart-card reliability-card reveal"><div class="card-heading"><div><div class="eyebrow-small">SERVICE RELIABILITY</div><h2>Quality & stability</h2><p>Connection quality reports in selected records.</p></div><span class="card-aside">SELF-REPORTED</span></div><div class="quality-wrap"><div class="quality-donut"><canvas id="qualityChart" aria-label="Connection quality distribution"></canvas><div class="donut-center"><b id="qualityTotal">—</b><small>records</small></div></div><div class="quality-legend" id="qualityLegend"></div></div><div class="reliability-foot"><div><span>MEAN PACKET LOSS</span><b id="packetLossValue">—</b></div><div><span>MEAN OUTAGE</span><b id="outageValue">—</b></div></div></article>
+      </section>
+
+      <section id="regional" class="page-section card reveal">
+        <div class="card-heading ranking-heading"><div><div class="eyebrow-small">WHERE THE GAP IS VISIBLE</div><h2>District connectivity ranking</h2><p>Ranked by observed access-issue rate. Click a district to filter the dashboard.</p></div><div class="rank-key"><i></i>Higher issue rate</div></div>
+        <div class="table-scroll"><table class="district-table"><thead><tr><th>RANK</th><th>DISTRICT</th><th>RECORDS</th><th>AVAILABILITY</th><th>MEAN DOWNLOAD</th><th>ACCESS ISSUE</th><th>AVG EST. HH / RECORD</th><th></th></tr></thead><tbody id="districtTableBody"><tr><td colspan="8" class="empty-cell">Loading district analysis…</td></tr></tbody></table></div>
+        <div class="table-note">Issue rate = records marked “Yes” in <code>Digital_Access_Issue</code> ÷ records in the selected subset. Rates with small sample counts should be interpreted cautiously. Household values are means per observation record, not unique household totals.</div>
+      </section>
+
+      <section id="history" class="page-section section-grid history-grid">
+        <article class="card chart-card reveal"><div class="card-heading"><div><div class="eyebrow-small">DATE-WISE COMPARISON</div><h2>Observed snapshots</h2><p>Choose a date to view that observation snapshot.</p></div><span class="card-aside">SAME DATA FILTERS</span></div><div class="chart-box"><canvas id="historyChart" aria-label="Date-wise connectivity measurements"></canvas></div></article>
+        <article class="card uploads-card reveal"><div class="card-heading"><div><div class="eyebrow-small">DATA MANAGEMENT</div><h2>Bring in new observations</h2><p>CSV or Excel (.xlsx). Match the dataset columns for best results.</p></div><span class="upload-glyph">↑</span></div>
+          <div class="upload-drop" id="uploadDrop"><span class="upload-cloud">↑</span><b>Drop a file here or <button id="browseFile" class="inline-button">browse files</button></b><small>CSV · XLSX · XLS · up to 15 MB</small><input id="fileInput" type="file" accept=".csv,.xlsx,.xls" hidden /></div>
+          <div class="upload-options"><label><input type="radio" name="uploadMode" value="append" checked /> Append observations</label><label><input type="radio" name="uploadMode" value="replace" /> Replace current view</label></div>
+          <div class="upload-actions"><button class="button-primary" id="uploadButton">Import dataset</button><button class="button-quiet" id="restoreBase">Restore original</button></div>
+          <div class="upload-status" id="uploadStatus" aria-live="polite">Upload history is saved in this browser. Local Flask mode also writes accepted records to SQLite.</div>
+        </article>
+      </section>
+
+      <section class="export-row card reveal"><div><div class="eyebrow-small">TAKE YOUR ANALYSIS WITH YOU</div><h2>Export filtered results</h2><p>Exports reflect the active filters and records currently shown.</p></div><div class="export-actions"><button class="button-secondary" id="exportCsv"><span>↓</span> Download filtered CSV</button><button class="button-primary" id="exportReport"><span>▣</span> Create report</button></div></section>
+      <footer class="page-footer"><span>THE HIDDEN INTERNET <i>·</i> TELANGANA FIELD DATA</span><span>BUILT FROM <b id="footerRecords">—</b> SUPPLIED OBSERVATIONS <i>·</i> <a href="../The_Hidden_Internet_Connectivity_Gap_Analysis.ipynb" target="_blank" rel="noreferrer">VIEW ANALYSIS NOTEBOOK</a></span></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

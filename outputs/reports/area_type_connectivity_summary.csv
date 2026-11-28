@@ -1,0 +1,4 @@
+Area_Type,Record_Count,Availability_Rate_pct,Mean_Download_Speed_Mbps,Mean_Upload_Speed_Mbps,Mean_Latency_ms_observed,Mean_Packet_Loss_pct,Mean_Outage_Duration_Min,Digital_Access_Issue_Rate_pct,Mean_Estimated_Unconnected_Households_per_record
+Rural,50.0,82.0,7.436,1.4779999999999998,115.6829268292683,18.224,124.16,50.0,34.98
+Semi-Urban,60.0,98.33333333333333,17.241666666666667,3.65,72.89830508474576,5.301666666666667,60.483333333333334,16.666666666666664,30.266666666666666
+Urban,10.0,100.0,39.19,9.020000000000001,40.2,2.47,30.8,0.0,32.5

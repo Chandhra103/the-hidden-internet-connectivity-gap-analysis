@@ -1,0 +1,7 @@
+{
+  "source_file": "outputs/maps/telangana_districts_source.geojson",
+  "source_repository": "https://github.com/gggodhwani/telangana_boundaries",
+  "provenance": "Extracted from the Government of Telangana Tank Information System; legacy district layer. MIT license included beside source file.",
+  "district_property": "D_N",
+  "note": "Legacy boundary vintage; Sangareddy is not present as a separate polygon. Map coverage is disclosed in the dashboard."
+}

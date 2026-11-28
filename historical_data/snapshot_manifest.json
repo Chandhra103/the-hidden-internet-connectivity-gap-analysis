@@ -1,0 +1,27 @@
+[
+  {
+    "date": "2026-10-02",
+    "file": "historical_data/connectivity_snapshot_2026_10_02.csv",
+    "records": 24
+  },
+  {
+    "date": "2026-10-05",
+    "file": "historical_data/connectivity_snapshot_2026_10_05.csv",
+    "records": 24
+  },
+  {
+    "date": "2026-10-08",
+    "file": "historical_data/connectivity_snapshot_2026_10_08.csv",
+    "records": 24
+  },
+  {
+    "date": "2026-10-11",
+    "file": "historical_data/connectivity_snapshot_2026_10_11.csv",
+    "records": 24
+  },
+  {
+    "date": "2026-10-14",
+    "file": "historical_data/connectivity_snapshot_2026_10_14.csv",
+    "records": 24
+  }
+]

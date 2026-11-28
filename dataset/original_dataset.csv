@@ -1,0 +1,121 @@
+Record_ID,Observation_Date,District,Mandal,Location,Area_Type,Network_Provider,Network_Type,Signal_Strength_dBm,Download_Speed_Mbps,Upload_Speed_Mbps,Latency_ms,Packet_Loss_pct,Outage_Duration_Min,Network_Available,Power_Cut,Devices_Observed,Active_Users,Primary_Internet_Use,Connection_Quality,Digital_Access_Issue,Estimated_Unconnected_Households
+HI001,2026-10-02,Adilabad,Jainad,Jainad,Rural,Provider A,4G,-110.0,13.5,2.9,124.0,8.2,88,Yes,No,84,48,Online classes,Moderate,No,33
+HI002,2026-10-05,Adilabad,Jainad,Jainad,Rural,Provider A,4G,-111.3,12.7,1.5,126.0,4.4,41,Yes,No,112,53,Digital payments,Moderate,No,52
+HI003,2026-10-08,Adilabad,Jainad,Jainad,Rural,Provider A,3G,-110.6,6.7,0.9,104.0,8.3,108,Yes,No,121,46,Telemedicine,Moderate,No,51
+HI004,2026-10-11,Adilabad,Jainad,Jainad,Rural,Provider A,No Signal,-119.2,0.0,0.0,,85.2,159,No,Yes,45,33,Online classes,Poor,Yes,22
+HI005,2026-10-14,Adilabad,Jainad,Jainad,Rural,Provider A,No Signal,-121.7,0.0,0.0,,80.6,200,No,No,43,26,Digital payments,Poor,Yes,24
+HI006,2026-10-02,Adilabad,Jainad,Jainad,Rural,Provider B,4G,-104.7,5.5,1.3,153.0,9.6,133,Yes,No,105,55,Online classes,Moderate,Yes,26
+HI007,2026-10-05,Adilabad,Jainad,Jainad,Rural,Provider B,4G,-91.6,10.4,2.8,98.0,8.5,69,Yes,No,88,60,Work from home,Moderate,No,26
+HI008,2026-10-08,Adilabad,Jainad,Jainad,Rural,Provider B,No Signal,-117.9,0.0,0.0,,40.9,134,No,No,37,27,Digital payments,Poor,Yes,23
+HI009,2026-10-11,Adilabad,Jainad,Jainad,Rural,Provider B,4G,-103.1,9.7,1.6,65.0,6.0,122,Yes,Yes,54,35,Work from home,Moderate,Yes,29
+HI010,2026-10-14,Adilabad,Jainad,Jainad,Rural,Provider B,4G,-104.3,17.2,4.7,116.0,5.0,63,Yes,No,52,38,Telemedicine,Moderate,No,30
+HI011,2026-10-02,Adilabad,Utnoor,Utnoor outskirts,Rural,Provider A,4G,-113.7,9.7,2.0,134.0,8.0,93,Yes,No,29,11,Telemedicine,Moderate,No,24
+HI012,2026-10-05,Adilabad,Utnoor,Utnoor outskirts,Rural,Provider A,3G,-106.1,8.7,2.1,139.0,1.7,68,Yes,No,161,111,Digital payments,Moderate,No,54
+HI013,2026-10-08,Adilabad,Utnoor,Utnoor outskirts,Rural,Provider A,4G,-105.0,15.2,2.8,104.0,5.9,88,Yes,No,157,86,Digital payments,Moderate,No,33
+HI014,2026-10-11,Adilabad,Utnoor,Utnoor outskirts,Rural,Provider A,3G,-113.9,4.2,0.8,110.0,10.8,134,Yes,No,163,66,Work from home,Poor,Yes,51
+HI015,2026-10-14,Adilabad,Utnoor,Utnoor outskirts,Rural,Provider A,4G,-108.7,4.2,0.8,80.0,8.8,134,Yes,No,50,18,General browsing,Moderate,Yes,22
+HI016,2026-10-02,Adilabad,Utnoor,Utnoor outskirts,Rural,Provider B,4G,-101.6,7.5,1.2,115.0,13.7,74,Yes,No,138,98,Work from home,Poor,Yes,25
+HI017,2026-10-05,Adilabad,Utnoor,Utnoor outskirts,Rural,Provider B,3G,-110.0,4.4,0.7,108.0,8.5,59,Yes,No,122,42,Government services,Moderate,No,30
+HI018,2026-10-08,Adilabad,Utnoor,Utnoor outskirts,Rural,Provider B,4G,-103.4,9.8,1.4,98.0,14.3,57,Yes,No,173,117,Online classes,Poor,Yes,62
+HI019,2026-10-11,Adilabad,Utnoor,Utnoor outskirts,Rural,Provider B,4G,-96.3,12.1,3.3,127.0,8.8,111,Yes,No,177,67,Digital payments,Moderate,No,45
+HI020,2026-10-14,Adilabad,Utnoor,Utnoor outskirts,Rural,Provider B,4G,-96.5,11.5,2.0,112.0,11.7,78,Yes,No,105,48,Government services,Poor,Yes,24
+HI021,2026-10-02,Nizamabad,Dichpally,Dichpally,Rural,Provider A,3G,-113.7,5.7,1.5,148.0,4.5,151,Yes,Yes,119,56,Government services,Moderate,Yes,50
+HI022,2026-10-05,Nizamabad,Dichpally,Dichpally,Rural,Provider A,No Signal,-111.8,0.0,0.0,,54.5,260,No,Yes,51,39,Digital payments,Poor,Yes,21
+HI023,2026-10-08,Nizamabad,Dichpally,Dichpally,Rural,Provider A,4G,-100.1,11.6,1.8,103.0,6.5,109,Yes,Yes,150,69,Online classes,Moderate,Yes,26
+HI024,2026-10-11,Nizamabad,Dichpally,Dichpally,Rural,Provider A,3G,-114.0,4.6,1.1,105.0,7.5,108,Yes,No,63,37,Telemedicine,Moderate,No,29
+HI025,2026-10-14,Nizamabad,Dichpally,Dichpally,Rural,Provider A,4G,-106.8,4.2,1.0,104.0,6.0,109,Yes,No,168,125,Government services,Moderate,No,72
+HI026,2026-10-02,Nizamabad,Dichpally,Dichpally,Rural,Provider B,4G,-105.1,4.9,0.7,149.0,6.0,15,Yes,No,130,92,General browsing,Moderate,No,53
+HI027,2026-10-05,Nizamabad,Dichpally,Dichpally,Rural,Provider B,3G,-106.3,3.6,0.5,132.0,6.9,156,Yes,No,83,37,General browsing,Moderate,Yes,23
+HI028,2026-10-08,Nizamabad,Dichpally,Dichpally,Rural,Provider B,4G,-111.6,8.4,2.1,112.0,8.5,156,Yes,No,91,39,Telemedicine,Moderate,Yes,20
+HI029,2026-10-11,Nizamabad,Dichpally,Dichpally,Rural,Provider B,4G,-110.3,13.0,1.7,90.0,9.2,76,Yes,No,162,106,General browsing,Good,No,58
+HI030,2026-10-14,Nizamabad,Dichpally,Dichpally,Rural,Provider B,4G,-102.6,18.0,4.1,148.0,11.8,130,Yes,No,154,75,Government services,Poor,Yes,37
+HI031,2026-10-02,Nizamabad,Bodhan,Bodhan town,Semi-Urban,Provider A,4G,-101.9,21.1,5.1,88.0,6.9,5,Yes,No,128,76,Online classes,Good,No,26
+HI032,2026-10-05,Nizamabad,Bodhan,Bodhan town,Semi-Urban,Provider A,4G,-96.0,12.2,2.8,36.0,3.7,107,Yes,No,68,43,Telemedicine,Good,No,21
+HI033,2026-10-08,Nizamabad,Bodhan,Bodhan town,Semi-Urban,Provider A,4G,-103.2,33.9,5.3,76.0,4.5,24,Yes,No,87,68,Work from home,Good,No,34
+HI034,2026-10-11,Nizamabad,Bodhan,Bodhan town,Semi-Urban,Provider A,4G,-92.5,6.4,1.3,76.0,7.6,63,Yes,No,26,19,Online classes,Moderate,No,15
+HI035,2026-10-14,Nizamabad,Bodhan,Bodhan town,Semi-Urban,Provider A,4G,-96.5,15.2,4.1,83.0,4.9,109,Yes,No,143,93,Work from home,Good,No,40
+HI036,2026-10-02,Nizamabad,Bodhan,Bodhan town,Semi-Urban,Provider B,4G,-81.0,25.0,6.3,30.0,2.4,25,Yes,No,146,80,Digital payments,Good,No,52
+HI037,2026-10-05,Nizamabad,Bodhan,Bodhan town,Semi-Urban,Provider B,4G,-97.1,10.6,2.5,76.0,6.3,107,Yes,No,163,62,Digital payments,Good,No,27
+HI038,2026-10-08,Nizamabad,Bodhan,Bodhan town,Semi-Urban,Provider B,4G,-98.8,12.2,1.6,85.0,1.8,67,Yes,Yes,174,134,Online classes,Good,Yes,61
+HI039,2026-10-11,Nizamabad,Bodhan,Bodhan town,Semi-Urban,Provider B,4G,-94.3,12.0,3.2,89.0,1.3,73,Yes,Yes,164,116,Digital payments,Good,Yes,40
+HI040,2026-10-14,Nizamabad,Bodhan,Bodhan town,Semi-Urban,Provider B,4G,-96.2,35.0,8.3,101.0,0.0,87,Yes,No,161,58,Government services,Moderate,No,44
+HI041,2026-10-02,Karimnagar,Huzurabad,Huzurabad outskirts,Semi-Urban,Provider A,4G,-100.5,25.1,4.1,63.0,6.4,35,Yes,No,111,76,Government services,Good,No,22
+HI042,2026-10-05,Karimnagar,Huzurabad,Huzurabad outskirts,Semi-Urban,Provider A,4G,-92.0,14.7,1.9,89.0,3.5,36,Yes,No,42,29,General browsing,Good,No,10
+HI043,2026-10-08,Karimnagar,Huzurabad,Huzurabad outskirts,Semi-Urban,Provider A,4G,-93.8,19.1,3.7,115.0,8.0,53,Yes,No,144,95,Telemedicine,Moderate,No,22
+HI044,2026-10-11,Karimnagar,Huzurabad,Huzurabad outskirts,Semi-Urban,Provider A,3G,-108.1,10.4,2.2,100.0,2.6,11,Yes,No,121,63,General browsing,Moderate,No,21
+HI045,2026-10-14,Karimnagar,Huzurabad,Huzurabad outskirts,Semi-Urban,Provider A,3G,-110.0,18.3,5.1,79.0,1.7,11,Yes,No,134,86,Online classes,Good,No,35
+HI046,2026-10-02,Karimnagar,Huzurabad,Huzurabad outskirts,Semi-Urban,Provider B,4G,-102.4,34.7,8.1,42.0,5.6,105,Yes,No,94,58,Work from home,Good,No,34
+HI047,2026-10-05,Karimnagar,Huzurabad,Huzurabad outskirts,Semi-Urban,Provider B,No Signal,-107.8,0.0,0.0,,51.0,156,No,No,47,22,Government services,Poor,Yes,13
+HI048,2026-10-08,Karimnagar,Huzurabad,Huzurabad outskirts,Semi-Urban,Provider B,4G,-104.4,11.2,2.8,50.0,8.3,58,Yes,No,95,57,Work from home,Good,No,39
+HI049,2026-10-11,Karimnagar,Huzurabad,Huzurabad outskirts,Semi-Urban,Provider B,4G,-85.4,35.0,7.8,36.0,4.3,76,Yes,No,48,23,Government services,Good,No,20
+HI050,2026-10-14,Karimnagar,Huzurabad,Huzurabad outskirts,Semi-Urban,Provider B,4G,-98.2,17.3,4.1,58.0,7.4,91,Yes,No,94,45,Digital payments,Good,No,16
+HI051,2026-10-02,Warangal,Narsampet,Narsampet,Semi-Urban,Provider A,4G,-97.8,22.3,3.4,39.0,4.4,64,Yes,No,159,98,Online classes,Good,No,55
+HI052,2026-10-05,Warangal,Narsampet,Narsampet,Semi-Urban,Provider A,4G,-100.9,20.6,2.6,92.0,4.7,79,Yes,No,57,36,Government services,Moderate,No,12
+HI053,2026-10-08,Warangal,Narsampet,Narsampet,Semi-Urban,Provider A,4G,-93.3,16.1,3.7,98.0,7.7,50,Yes,No,102,39,Digital payments,Moderate,No,16
+HI054,2026-10-11,Warangal,Narsampet,Narsampet,Semi-Urban,Provider A,4G,-98.1,9.6,1.8,34.0,5.7,0,Yes,No,134,65,Work from home,Moderate,No,17
+HI055,2026-10-14,Warangal,Narsampet,Narsampet,Semi-Urban,Provider A,4G,-95.9,19.3,2.6,76.0,7.2,44,Yes,No,65,22,Government services,Good,No,24
+HI056,2026-10-02,Warangal,Narsampet,Narsampet,Semi-Urban,Provider B,4G,-96.8,3.8,0.5,76.0,5.9,49,Yes,No,175,113,Digital payments,Moderate,No,39
+HI057,2026-10-05,Warangal,Narsampet,Narsampet,Semi-Urban,Provider B,4G,-104.7,10.4,2.5,58.0,3.1,34,Yes,No,56,31,Telemedicine,Good,No,22
+HI058,2026-10-08,Warangal,Narsampet,Narsampet,Semi-Urban,Provider B,4G,-87.3,15.0,2.4,122.0,7.5,33,Yes,No,172,105,Online classes,Moderate,No,68
+HI059,2026-10-11,Warangal,Narsampet,Narsampet,Semi-Urban,Provider B,4G,-97.6,15.2,4.1,87.0,7.0,60,Yes,Yes,150,117,Government services,Good,Yes,31
+HI060,2026-10-14,Warangal,Narsampet,Narsampet,Semi-Urban,Provider B,4G,-100.2,9.7,1.6,112.0,2.5,93,Yes,No,165,60,Online classes,Moderate,No,31
+HI061,2026-10-02,Khammam,Wyra,Wyra outskirts,Rural,Provider A,4G,-117.2,7.9,1.6,96.0,6.0,178,Yes,No,138,95,Digital payments,Moderate,Yes,32
+HI062,2026-10-05,Khammam,Wyra,Wyra outskirts,Rural,Provider A,4G,-105.1,8.0,1.8,125.0,4.3,116,Yes,No,104,62,Work from home,Moderate,No,32
+HI063,2026-10-08,Khammam,Wyra,Wyra outskirts,Rural,Provider A,3G,-106.9,8.1,1.6,108.0,12.7,161,Yes,No,145,66,Work from home,Poor,Yes,28
+HI064,2026-10-11,Khammam,Wyra,Wyra outskirts,Rural,Provider A,4G,-105.5,4.0,0.7,150.0,8.1,139,Yes,No,175,106,General browsing,Moderate,Yes,49
+HI065,2026-10-14,Khammam,Wyra,Wyra outskirts,Rural,Provider A,4G,-103.8,9.1,1.8,108.0,9.5,129,Yes,No,86,52,Digital payments,Moderate,Yes,41
+HI066,2026-10-02,Khammam,Wyra,Wyra outskirts,Rural,Provider B,4G,-110.2,13.2,3.0,141.0,1.7,111,Yes,No,151,118,Digital payments,Moderate,No,45
+HI067,2026-10-05,Khammam,Wyra,Wyra outskirts,Rural,Provider B,No Signal,-116.9,0.0,0.0,,82.0,233,No,No,129,95,Digital payments,Poor,Yes,24
+HI068,2026-10-08,Khammam,Wyra,Wyra outskirts,Rural,Provider B,4G,-103.9,7.4,1.3,102.0,5.3,68,Yes,No,106,66,Government services,Moderate,No,48
+HI069,2026-10-11,Khammam,Wyra,Wyra outskirts,Rural,Provider B,4G,-102.4,12.3,1.7,85.0,4.2,97,Yes,No,138,58,Telemedicine,Good,No,59
+HI070,2026-10-14,Khammam,Wyra,Wyra outskirts,Rural,Provider B,4G,-93.0,7.1,1.5,79.0,6.2,112,Yes,No,68,29,Work from home,Moderate,No,36
+HI071,2026-10-02,Mahabubnagar,Jadcherla,Jadcherla outskirts,Semi-Urban,Provider A,4G,-102.8,8.8,1.4,74.0,4.3,30,Yes,No,144,108,General browsing,Moderate,No,38
+HI072,2026-10-05,Mahabubnagar,Jadcherla,Jadcherla outskirts,Semi-Urban,Provider A,4G,-83.9,22.9,3.9,118.0,4.0,85,Yes,No,52,23,Work from home,Moderate,No,16
+HI073,2026-10-08,Mahabubnagar,Jadcherla,Jadcherla outskirts,Semi-Urban,Provider A,4G,-102.1,10.1,2.3,74.0,3.2,165,Yes,Yes,180,123,Telemedicine,Good,Yes,58
+HI074,2026-10-11,Mahabubnagar,Jadcherla,Jadcherla outskirts,Semi-Urban,Provider A,4G,-97.4,11.1,2.7,78.0,0.2,110,Yes,No,60,37,General browsing,Good,No,22
+HI075,2026-10-14,Mahabubnagar,Jadcherla,Jadcherla outskirts,Semi-Urban,Provider A,4G,-101.7,20.9,3.5,74.0,2.4,83,Yes,No,58,40,Telemedicine,Good,No,20
+HI076,2026-10-02,Mahabubnagar,Jadcherla,Jadcherla outskirts,Semi-Urban,Provider B,4G,-83.7,29.7,7.4,74.0,1.7,13,Yes,No,54,30,Online classes,Good,No,12
+HI077,2026-10-05,Mahabubnagar,Jadcherla,Jadcherla outskirts,Semi-Urban,Provider B,4G,-81.4,25.9,6.4,102.0,4.3,33,Yes,No,141,72,General browsing,Moderate,No,43
+HI078,2026-10-08,Mahabubnagar,Jadcherla,Jadcherla outskirts,Semi-Urban,Provider B,4G,-106.2,35.0,9.3,76.0,4.9,15,Yes,No,143,108,Telemedicine,Good,No,43
+HI079,2026-10-11,Mahabubnagar,Jadcherla,Jadcherla outskirts,Semi-Urban,Provider B,4G,-93.4,10.2,2.1,58.0,5.6,133,Yes,Yes,163,87,General browsing,Good,Yes,51
+HI080,2026-10-14,Mahabubnagar,Jadcherla,Jadcherla outskirts,Semi-Urban,Provider B,4G,-87.3,35.0,5.8,69.0,2.4,14,Yes,No,138,107,Telemedicine,Good,No,19
+HI081,2026-10-02,Rangareddy,Shamshabad,Shamshabad outskirts,Semi-Urban,Provider A,4G,-102.5,13.2,2.0,105.0,7.4,7,Yes,No,141,55,Digital payments,Moderate,No,42
+HI082,2026-10-05,Rangareddy,Shamshabad,Shamshabad outskirts,Semi-Urban,Provider A,4G,-100.2,12.5,2.6,109.0,5.8,43,Yes,No,78,47,Digital payments,Moderate,No,19
+HI083,2026-10-08,Rangareddy,Shamshabad,Shamshabad outskirts,Semi-Urban,Provider A,4G,-90.0,22.6,5.8,89.0,5.7,141,Yes,Yes,85,52,Online classes,Good,Yes,16
+HI084,2026-10-11,Rangareddy,Shamshabad,Shamshabad outskirts,Semi-Urban,Provider A,4G,-88.1,25.6,6.3,64.0,3.9,66,Yes,No,153,68,Work from home,Good,No,17
+HI085,2026-10-14,Rangareddy,Shamshabad,Shamshabad outskirts,Semi-Urban,Provider A,4G,-96.1,5.5,0.7,52.0,4.3,0,Yes,No,52,29,Government services,Moderate,No,11
+HI086,2026-10-02,Rangareddy,Shamshabad,Shamshabad outskirts,Semi-Urban,Provider B,4G,-86.6,21.8,5.1,53.0,6.3,121,Yes,Yes,100,55,Work from home,Good,Yes,25
+HI087,2026-10-05,Rangareddy,Shamshabad,Shamshabad outskirts,Semi-Urban,Provider B,4G,-94.1,35.0,9.0,33.0,6.2,31,Yes,No,130,65,Government services,Good,No,30
+HI088,2026-10-08,Rangareddy,Shamshabad,Shamshabad outskirts,Semi-Urban,Provider B,4G,-95.8,23.0,3.1,95.0,5.4,17,Yes,No,120,85,Work from home,Moderate,No,16
+HI089,2026-10-11,Rangareddy,Shamshabad,Shamshabad outskirts,Semi-Urban,Provider B,4G,-86.3,8.5,2.3,31.0,6.6,35,Yes,No,38,29,Work from home,Moderate,No,13
+HI090,2026-10-14,Rangareddy,Shamshabad,Shamshabad outskirts,Semi-Urban,Provider B,4G,-88.4,14.7,2.6,64.0,3.6,73,Yes,No,96,58,Government services,Good,No,37
+HI091,2026-10-02,Medak,Narsapur,Narsapur,Rural,Provider A,4G,-96.2,9.4,2.5,123.0,6.3,84,Yes,No,71,33,Telemedicine,Moderate,No,38
+HI092,2026-10-05,Medak,Narsapur,Narsapur,Rural,Provider A,3G,-111.6,7.3,1.6,150.0,8.8,112,Yes,No,80,41,Government services,Moderate,No,27
+HI093,2026-10-08,Medak,Narsapur,Narsapur,Rural,Provider A,No Signal,-116.7,0.0,0.0,,84.0,343,No,Yes,37,24,Telemedicine,Poor,Yes,21
+HI094,2026-10-11,Medak,Narsapur,Narsapur,Rural,Provider A,No Signal,-117.5,0.0,0.0,,57.4,272,No,No,53,25,General browsing,Poor,Yes,27
+HI095,2026-10-14,Medak,Narsapur,Narsapur,Rural,Provider A,3G,-114.9,9.0,1.5,117.0,9.3,89,Yes,No,90,43,Online classes,Moderate,No,19
+HI096,2026-10-02,Medak,Narsapur,Narsapur,Rural,Provider B,4G,-105.1,12.0,3.0,117.0,7.1,73,Yes,No,35,19,Government services,Moderate,No,26
+HI097,2026-10-05,Medak,Narsapur,Narsapur,Rural,Provider B,4G,-99.1,11.5,1.6,134.0,8.3,60,Yes,No,142,102,Telemedicine,Moderate,No,25
+HI098,2026-10-08,Medak,Narsapur,Narsapur,Rural,Provider B,4G,-102.1,8.5,1.4,104.0,9.9,73,Yes,No,68,26,General browsing,Moderate,No,20
+HI099,2026-10-11,Medak,Narsapur,Narsapur,Rural,Provider B,No Signal,-120.2,0.0,0.0,,44.6,254,No,No,51,21,Digital payments,Poor,Yes,20
+HI100,2026-10-14,Medak,Narsapur,Narsapur,Rural,Provider B,4G,-98.2,0.0,0.0,,65.2,221,No,Yes,169,116,Government services,Poor,Yes,57
+HI101,2026-10-02,Sangareddy,Zaheerabad,Zaheerabad outskirts,Semi-Urban,Provider A,4G,-91.6,12.1,2.4,48.0,0.7,14,Yes,No,176,66,Work from home,Good,No,20
+HI102,2026-10-05,Sangareddy,Zaheerabad,Zaheerabad outskirts,Semi-Urban,Provider A,4G,-100.9,9.3,2.6,99.0,5.8,50,Yes,No,123,68,Work from home,Moderate,No,49
+HI103,2026-10-08,Sangareddy,Zaheerabad,Zaheerabad outskirts,Semi-Urban,Provider A,4G,-99.1,17.9,3.9,20.0,3.9,37,Yes,No,140,55,Telemedicine,Good,No,56
+HI104,2026-10-11,Sangareddy,Zaheerabad,Zaheerabad outskirts,Semi-Urban,Provider A,4G,-90.3,19.4,5.2,46.0,6.8,144,Yes,Yes,178,66,General browsing,Good,Yes,51
+HI105,2026-10-14,Sangareddy,Zaheerabad,Zaheerabad outskirts,Semi-Urban,Provider A,4G,-96.1,7.9,1.8,112.0,1.2,54,Yes,No,110,42,General browsing,Moderate,No,18
+HI106,2026-10-02,Sangareddy,Zaheerabad,Zaheerabad outskirts,Semi-Urban,Provider B,4G,-105.8,12.8,3.5,67.0,6.3,122,Yes,No,109,78,General browsing,Good,Yes,36
+HI107,2026-10-05,Sangareddy,Zaheerabad,Zaheerabad outskirts,Semi-Urban,Provider B,4G,-72.3,16.6,2.8,94.0,3.3,8,Yes,No,149,65,Digital payments,Moderate,No,22
+HI108,2026-10-08,Sangareddy,Zaheerabad,Zaheerabad outskirts,Semi-Urban,Provider B,4G,-98.5,19.0,3.9,51.0,0.0,107,Yes,No,58,35,Digital payments,Good,No,13
+HI109,2026-10-11,Sangareddy,Zaheerabad,Zaheerabad outskirts,Semi-Urban,Provider B,4G,-89.1,9.4,1.7,67.0,2.4,0,Yes,No,138,86,General browsing,Moderate,No,47
+HI110,2026-10-14,Sangareddy,Zaheerabad,Zaheerabad outskirts,Semi-Urban,Provider B,4G,-94.5,6.7,1.4,39.0,5.6,73,Yes,No,122,70,Government services,Moderate,No,49
+HI111,2026-10-02,Hyderabad,Charminar,Charminar,Urban,Provider A,4G,-80.9,15.5,4.0,32.0,1.1,0,Yes,No,232,170,Telemedicine,Good,No,19
+HI112,2026-10-05,Hyderabad,Charminar,Charminar,Urban,Provider A,4G,-81.9,26.2,4.7,35.0,2.2,48,Yes,No,157,56,Online classes,Good,No,49
+HI113,2026-10-08,Hyderabad,Charminar,Charminar,Urban,Provider A,4G,-93.3,9.2,2.1,64.0,4.5,0,Yes,No,214,134,Online classes,Moderate,No,13
+HI114,2026-10-11,Hyderabad,Charminar,Charminar,Urban,Provider A,4G,-85.1,35.8,8.7,42.0,2.8,35,Yes,No,161,86,Work from home,Good,No,32
+HI115,2026-10-14,Hyderabad,Charminar,Charminar,Urban,Provider A,4G,-74.3,22.5,4.2,29.0,0.3,64,Yes,No,206,89,General browsing,Good,No,17
+HI116,2026-10-02,Hyderabad,Charminar,Charminar,Urban,Provider B,4G,-79.4,54.2,11.3,22.0,3.3,13,Yes,No,262,137,Telemedicine,Good,No,35
+HI117,2026-10-05,Hyderabad,Charminar,Charminar,Urban,Provider B,4G,-69.7,54.1,13.2,40.0,0.0,22,Yes,No,111,56,Telemedicine,Good,No,34
+HI118,2026-10-08,Hyderabad,Charminar,Charminar,Urban,Provider B,4G,-76.5,49.4,12.3,77.0,3.2,70,Yes,No,217,79,Digital payments,Good,No,15
+HI119,2026-10-11,Hyderabad,Charminar,Charminar,Urban,Provider B,4G,-81.4,70.0,14.5,41.0,5.7,25,Yes,No,148,70,Online classes,Good,No,47
+HI120,2026-10-14,Hyderabad,Charminar,Charminar,Urban,Provider B,4G,-83.8,55.0,15.2,20.0,1.6,31,Yes,No,232,109,Online classes,Good,No,64
