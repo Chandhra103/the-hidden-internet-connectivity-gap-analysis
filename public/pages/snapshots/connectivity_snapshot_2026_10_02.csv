@@ -1,0 +1,25 @@
+Record_ID,Observation_Date,District,Mandal,Location,Area_Type,Network_Provider,Network_Type,Signal_Strength_dBm,Download_Speed_Mbps,Upload_Speed_Mbps,Latency_ms,Packet_Loss_pct,Outage_Duration_Min,Network_Available,Power_Cut,Devices_Observed,Active_Users,Primary_Internet_Use,Connection_Quality,Digital_Access_Issue,Estimated_Unconnected_Households,Latency_Data_Status
+HI001,2026-10-02,Adilabad,Jainad,Jainad,Rural,Provider A,4G,-110.0,13.5,2.9,124.0,8.2,88.0,Yes,No,84.0,48.0,Online classes,Moderate,No,33.0,Observed
+HI006,2026-10-02,Adilabad,Jainad,Jainad,Rural,Provider B,4G,-104.7,5.5,1.3,153.0,9.6,133.0,Yes,No,105.0,55.0,Online classes,Moderate,Yes,26.0,Observed
+HI011,2026-10-02,Adilabad,Utnoor,Utnoor outskirts,Rural,Provider A,4G,-113.7,9.7,2.0,134.0,8.0,93.0,Yes,No,29.0,11.0,Telemedicine,Moderate,No,24.0,Observed
+HI016,2026-10-02,Adilabad,Utnoor,Utnoor outskirts,Rural,Provider B,4G,-101.6,7.5,1.2,115.0,13.7,74.0,Yes,No,138.0,98.0,Work from home,Poor,Yes,25.0,Observed
+HI111,2026-10-02,Hyderabad,Charminar,Charminar,Urban,Provider A,4G,-80.9,15.5,4.0,32.0,1.1,0.0,Yes,No,232.0,170.0,Telemedicine,Good,No,19.0,Observed
+HI116,2026-10-02,Hyderabad,Charminar,Charminar,Urban,Provider B,4G,-79.4,54.2,11.3,22.0,3.3,13.0,Yes,No,262.0,137.0,Telemedicine,Good,No,35.0,Observed
+HI041,2026-10-02,Karimnagar,Huzurabad,Huzurabad outskirts,Semi-Urban,Provider A,4G,-100.5,25.1,4.1,63.0,6.4,35.0,Yes,No,111.0,76.0,Government services,Good,No,22.0,Observed
+HI046,2026-10-02,Karimnagar,Huzurabad,Huzurabad outskirts,Semi-Urban,Provider B,4G,-102.4,34.7,8.1,42.0,5.6,105.0,Yes,No,94.0,58.0,Work from home,Good,No,34.0,Observed
+HI061,2026-10-02,Khammam,Wyra,Wyra outskirts,Rural,Provider A,4G,-117.2,7.9,1.6,96.0,6.0,178.0,Yes,No,138.0,95.0,Digital payments,Moderate,Yes,32.0,Observed
+HI066,2026-10-02,Khammam,Wyra,Wyra outskirts,Rural,Provider B,4G,-110.2,13.2,3.0,141.0,1.7,111.0,Yes,No,151.0,118.0,Digital payments,Moderate,No,45.0,Observed
+HI071,2026-10-02,Mahabubnagar,Jadcherla,Jadcherla outskirts,Semi-Urban,Provider A,4G,-102.8,8.8,1.4,74.0,4.3,30.0,Yes,No,144.0,108.0,General browsing,Moderate,No,38.0,Observed
+HI076,2026-10-02,Mahabubnagar,Jadcherla,Jadcherla outskirts,Semi-Urban,Provider B,4G,-83.7,29.7,7.4,74.0,1.7,13.0,Yes,No,54.0,30.0,Online classes,Good,No,12.0,Observed
+HI091,2026-10-02,Medak,Narsapur,Narsapur,Rural,Provider A,4G,-96.2,9.4,2.5,123.0,6.3,84.0,Yes,No,71.0,33.0,Telemedicine,Moderate,No,38.0,Observed
+HI096,2026-10-02,Medak,Narsapur,Narsapur,Rural,Provider B,4G,-105.1,12.0,3.0,117.0,7.1,73.0,Yes,No,35.0,19.0,Government services,Moderate,No,26.0,Observed
+HI021,2026-10-02,Nizamabad,Dichpally,Dichpally,Rural,Provider A,3G,-113.7,5.7,1.5,148.0,4.5,151.0,Yes,Yes,119.0,56.0,Government services,Moderate,Yes,50.0,Observed
+HI026,2026-10-02,Nizamabad,Dichpally,Dichpally,Rural,Provider B,4G,-105.1,4.9,0.7,149.0,6.0,15.0,Yes,No,130.0,92.0,General browsing,Moderate,No,53.0,Observed
+HI031,2026-10-02,Nizamabad,Bodhan,Bodhan town,Semi-Urban,Provider A,4G,-101.9,21.1,5.1,88.0,6.9,5.0,Yes,No,128.0,76.0,Online classes,Good,No,26.0,Observed
+HI036,2026-10-02,Nizamabad,Bodhan,Bodhan town,Semi-Urban,Provider B,4G,-81.0,25.0,6.3,30.0,2.4,25.0,Yes,No,146.0,80.0,Digital payments,Good,No,52.0,Observed
+HI081,2026-10-02,Rangareddy,Shamshabad,Shamshabad outskirts,Semi-Urban,Provider A,4G,-102.5,13.2,2.0,105.0,7.4,7.0,Yes,No,141.0,55.0,Digital payments,Moderate,No,42.0,Observed
+HI086,2026-10-02,Rangareddy,Shamshabad,Shamshabad outskirts,Semi-Urban,Provider B,4G,-86.6,21.8,5.1,53.0,6.3,121.0,Yes,Yes,100.0,55.0,Work from home,Good,Yes,25.0,Observed
+HI101,2026-10-02,Sangareddy,Zaheerabad,Zaheerabad outskirts,Semi-Urban,Provider A,4G,-91.6,12.1,2.4,48.0,0.7,14.0,Yes,No,176.0,66.0,Work from home,Good,No,20.0,Observed
+HI106,2026-10-02,Sangareddy,Zaheerabad,Zaheerabad outskirts,Semi-Urban,Provider B,4G,-105.8,12.8,3.5,67.0,6.3,122.0,Yes,No,109.0,78.0,General browsing,Good,Yes,36.0,Observed
+HI051,2026-10-02,Warangal,Narsampet,Narsampet,Semi-Urban,Provider A,4G,-97.8,22.3,3.4,39.0,4.4,64.0,Yes,No,159.0,98.0,Online classes,Good,No,55.0,Observed
+HI056,2026-10-02,Warangal,Narsampet,Narsampet,Semi-Urban,Provider B,4G,-96.8,3.8,0.5,76.0,5.9,49.0,Yes,No,175.0,113.0,Digital payments,Moderate,No,39.0,Observed

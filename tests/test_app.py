@@ -22,7 +22,11 @@ class DashboardApiTests(unittest.TestCase):
     def test_dashboard_assets_and_downloads(self):
         routes = ("/", "/styles.css", "/app.js", "/data/cleaned_dataset.csv",
                   "/data/telangana_districts.geojson",
-                  "/The_Hidden_Internet_Connectivity_Gap_Analysis.ipynb")
+                  "/The_Hidden_Internet_Connectivity_Gap_Analysis.ipynb",
+                  "/pages/", "/pages/district-map.html", "/pages/connectivity.html",
+                  "/pages/performance.html", "/pages/regional-gaps.html",
+                  "/pages/history.html", "/pages.css", "/pages.js",
+                  "/pages/snapshots/connectivity_snapshot_2026_10_02.csv")
         for route in routes:
             with self.subTest(route=route):
                 response = self.client.get(route)

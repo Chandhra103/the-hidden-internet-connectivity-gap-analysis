@@ -33,6 +33,8 @@ def static_file(path: str):
     # Serve the Vercel/static dashboard assets locally; fall back to project files
     # only for explicit documentation/notebook downloads.
     public_file = PUBLIC / path
+    if public_file.is_dir() and (public_file / "index.html").is_file():
+        return send_from_directory(PUBLIC, f"{path.rstrip('/')}/index.html")
     if public_file.is_file():
         return send_from_directory(PUBLIC, path)
     return send_from_directory(ROOT, path)

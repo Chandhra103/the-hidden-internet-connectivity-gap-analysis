@@ -1,6 +1,6 @@
 # The Hidden Internet — Telangana Connectivity Gap Analysis
 
-A notebook-first analytics project with one main product: a responsive, interactive connectivity dashboard. The dashboard opens directly—there is no login page, registration flow, or separate authentication workspace. Complete data cleaning and preprocessing remain in the Python Jupyter notebook.
+A notebook-first analytics project with a preserved, responsive final dashboard plus separate standalone analysis pages. The existing dashboard opens directly at `/` and is not replaced. The additional pages split overview, district map, connectivity, performance, regional gaps, and history into their own URLs. There is no login page or registration flow. Complete data cleaning and preprocessing remain in the Python Jupyter notebook.
 
 ## What the supplied dataset contains
 
@@ -14,7 +14,7 @@ Metrics in the app are descriptive of the selected records. `Network_Available`,
 - `dataset/` contains the supplied workbook, faithful original CSV export, and notebook-generated cleaned CSV.
 - `historical_data/` stores one CSV snapshot for each distinct observed date. The bundled dataset has five dates.
 - `outputs/charts/`, `outputs/maps/`, and `outputs/reports/` contain reproducible analysis artifacts and map provenance.
-- `public/index.html` is the dashboard's main entry point. `public/styles.css` and `public/app.js` provide the responsive interface, visual design, filters, charts, map, uploads, and exports. `public/data/` contains the browser-ready cleaned data and district-boundary layer.
+- `public/index.html` is the preserved final dashboard entry point. `public/styles.css` and `public/app.js` provide its responsive interface, filters, charts, map, uploads, and exports. `public/pages/` contains standalone pages at `/pages/` for Overview, District map, Connectivity, Performance, Regional gaps, and History; these use shared page assets in `public/pages.css` and `public/pages.js`. `public/data/` contains browser-ready cleaned data and district boundaries, and `public/pages/snapshots/` makes observed-date CSVs available on static hosting.
 - `app.py` serves the same dashboard locally, provides API reads/exports, and saves accepted uploads transactionally to SQLite. It validates the canonical schema but does not replace the notebook's cleaning workflow.
 - `database/schema.sql` documents the SQLite database. `database/schema_mysql.sql` is an optional MySQL 8 starter schema.
 - `vercel.json` configures static hosting from `public/`.
@@ -41,7 +41,7 @@ Start the dashboard locally:
 python app.py
 ```
 
-Open `http://127.0.0.1:5000`. The main dashboard appears immediately—no sign-in step is required. The local API offers `/api/data`, `/api/history`, `/api/upload`, `/api/export`, and `/health`. Accepted imports in local mode are saved to `database/connectivity_history.db`; the browser also keeps a working copy in local storage. SQLite is included and requires no separate database service.
+Open `http://127.0.0.1:5000` for the unchanged final dashboard, or `http://127.0.0.1:5000/pages/` for the standalone page collection. The local API offers `/api/data`, `/api/history`, `/api/upload`, `/api/export`, and `/health`. Accepted imports in local mode are saved to `database/connectivity_history.db`; the browser also keeps a working copy in local storage. SQLite is included and requires no separate database service.
 
 Run the local API tests with:
 
@@ -53,7 +53,7 @@ To use the optional MySQL schema, create a MySQL 8 database and import `database
 
 ## Dashboard controls
 
-The dashboard has sidebar navigation for Overview, District Map, Connectivity, Performance, Regional Gaps, and History. Interactive filters cover districts, Rural/Semi-Urban/Urban area types, network technology, providers, and date ranges. The dashboard includes animated summary cards, an interactive district map, connectivity and reliability charts, district rankings, observed-date comparisons, CSV/Excel upload with append or replace, filtered CSV export, and a downloadable HTML report that can be printed to PDF.
+The final dashboard includes all analytics in one continuous view and remains unchanged. The separate pages provide dedicated URLs for Overview, District Map, Connectivity, Performance, Regional Gaps, and History. These pages share district, Rural/Semi-Urban/Urban area, network technology, provider, and date-range filters. The preserved dashboard additionally includes CSV/Excel upload with append or replace, filtered CSV export, and a downloadable HTML report that can be printed to PDF.
 
 Missing measures remain unavailable rather than fabricated. The technology selector includes 2G and 5G, but the supplied dataset has no records for either generation. Map polygons are not measurements; unmatched dataset districts remain available in the ranking and filters.
 
